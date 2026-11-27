@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gestao-moldes-v7';
+const CACHE_NAME = 'gestao-moldes-v8';
 const urlsToCache = [
   './index.html',
   './logo.png',
