@@ -364,18 +364,26 @@
     .prazo-vencido { background-color: rgba(239, 68, 68, 0.12) !important; }
     .prazo-vencido td { color: #fca5a5 !important; }
 
+    /* LARGURAS PARA ABAS DE 5 COLUNAS */
     table:not(.tabela-historico) th:nth-child(1), table:not(.tabela-historico) td:nth-child(1) { width: 14%; }
     table:not(.tabela-historico) th:nth-child(2), table:not(.tabela-historico) td:nth-child(2) { width: 15%; }
     table:not(.tabela-historico) th:nth-child(3), table:not(.tabela-historico) td:nth-child(3) { width: 32%; white-space: normal; word-wrap: break-word; }
-    table:not(.tabela-historico) th:nth-child(4), table:not(.tabela-historico) td:nth-child(4) { width: 25%; white-space: normal; word-wrap: break-word; }
+    table:not(.tabela-historico) th:nth-child(4), table:not(.tabela-historico) td:nth-child(4) { width: 23%; white-space: normal; word-wrap: break-word; }
+    table:not(.tabela-historico) th:nth-child(5), table:not(.tabela-historico) td:nth-child(5) { width: 16%; }
+
+    /* LARGURAS ESPECÍFICAS PARA A ABA FERRAMENTARIA (6 COLUNAS) */
+    table.tabela-ferramentaria th:nth-child(1), table.tabela-ferramentaria td:nth-child(1) { width: 10%; }
+    table.tabela-ferramentaria th:nth-child(2), table.tabela-ferramentaria td:nth-child(2) { width: 11%; }
+    table.tabela-ferramentaria th:nth-child(3), table.tabela-ferramentaria td:nth-child(3) { width: 23%; white-space: normal; word-wrap: break-word; }
+    table.tabela-ferramentaria th:nth-child(4), table.tabela-ferramentaria td:nth-child(4) { width: 26%; white-space: normal; word-wrap: break-word; }
+    table.tabela-ferramentaria th:nth-child(5), table.tabela-ferramentaria td:nth-child(5) { width: 13%; white-space: nowrap; }
+    table.tabela-ferramentaria th:nth-child(6), table.tabela-ferramentaria td:nth-child(6) { width: 17%; white-space: nowrap; }
 
     table.tabela-historico { table-layout: auto !important; min-width: 1100px; }
     table.tabela-historico th, table.tabela-historico td { white-space: normal !important; word-wrap: break-word; max-width: 280px; }
 
-    td.col-prazo { white-space: nowrap; width: 12%; }
-    .col-acoes { width: 14%; text-align: right; white-space: nowrap; }
-    .btn-group-acoes { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: nowrap; }
-
+    .col-acoes { text-align: right; white-space: nowrap; }
+    .btn-group-acoes { display: flex; justify-content: flex-end; align-items: center; gap: 6px; flex-wrap: nowrap; }
     .badge-aba { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
     .badge-plastico { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
     .badge-ferram { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
