@@ -52,50 +52,6 @@
   </script>
 
 <style>
-	/* TOASTS (NOTIFICAÇÕES MODERNAS SEM BOTÃO OK) */
-    #toastContainer {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 360px;
-      width: calc(100% - 48px);
-      pointer-events: none;
-    }
-    .toast-item {
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-left: 4px solid var(--primary);
-      color: var(--text-main);
-      padding: 14px 16px;
-      border-radius: 10px;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 500;
-      pointer-events: auto;
-      animation: toastSlideIn 0.25s ease-out forwards;
-    }
-    .toast-item.success { border-left-color: var(--success); }
-    .toast-item.success i { color: var(--success); }
-    .toast-item.error { border-left-color: var(--danger); }
-    .toast-item.error i { color: var(--danger); }
-    .toast-item.warning { border-left-color: var(--warning); }
-    .toast-item.warning i { color: var(--warning); }
-
-    @keyframes toastSlideIn {
-      from { opacity: 0; transform: translateX(30px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes toastFadeOut {
-      from { opacity: 1; transform: translateX(0); }
-      to { opacity: 0; transform: translateX(30px); }
-    }
     :root {
       --bg-dark: #0f172a;
       --card-bg: #1e293b;
@@ -491,6 +447,51 @@
       width: 16px;
       height: 16px;
       cursor: pointer;
+    }
+
+    /* TOASTS (NOTIFICAÇÕES MODERNAS SEM BOTÃO OK) */
+    #toastContainer {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      width: calc(100% - 48px);
+      pointer-events: none;
+    }
+    .toast-item {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--primary);
+      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      pointer-events: auto;
+      animation: toastSlideIn 0.25s ease-out forwards;
+    }
+    .toast-item.success { border-left-color: var(--success); }
+    .toast-item.success i { color: var(--success); }
+    .toast-item.error { border-left-color: var(--danger); }
+    .toast-item.error i { color: var(--danger); }
+    .toast-item.warning { border-left-color: var(--warning); }
+    .toast-item.warning i { color: var(--warning); }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes toastFadeOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(30px); }
     }
 
     /* RESPONSIVIDADE MOBILE */
@@ -980,6 +981,21 @@
 	  </div>
 	</div>
 
+	<!-- CONTAINER DE NOTIFICAÇÕES (TOAST) -->
+	<div id="toastContainer"></div>
+
+	<!-- MODAL PERSONALIZADO DE CONFIRMAÇÃO (SUBSTITUI O CONFIRM DO NAVEGADOR) -->
+	<div id="modalConfirmacao" class="modal" style="z-index: 99998;">
+	  <div class="modal-content" style="max-width: 400px;">
+		<h3><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i> Confirmar Ação</h3>
+		<p id="confirmTexto" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;"></p>
+		<div class="modal-buttons">
+		  <button id="btnConfirmCancelar" class="btn-cancelar">Cancelar</button>
+		  <button id="btnConfirmSim" class="btn-salvar" style="background: linear-gradient(135deg, var(--danger), #dc2626);">Confirmar</button>
+		</div>
+	  </div>
+	</div>
+
 <script>
     const BASE_API = "https://script.google.com/macros/s/AKfycbwUeuAbdmfy9Ej-i4mzHpWAUvRXMgAI35vveRyB9U2EuN3r1w5AolAHX0wMS74kVbCj/exec";
     
@@ -990,6 +1006,42 @@
     const TODAS_AS_ABAS = ["ATUALIZADA", "CODIGOS", "Moldes QLX", "Sem local", "ferramentaria"];
     const ABAS_MOLDES_CONTAGEM = ["ATUALIZADA", "Moldes QLX", "Sem local", "ferramentaria"];
     let cacheTodasAbas = {};
+
+    function mostrarToast(mensagem, tipo = "success") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+
+      const icone = tipo === "success" ? "fa-circle-check" :
+                    tipo === "error"   ? "fa-circle-xmark" : "fa-circle-exclamation";
+
+      const toast = document.createElement("div");
+      toast.className = `toast-item ${tipo}`;
+      toast.innerHTML = `<i class="fa-solid ${icone}" style="font-size: 18px;"></i><span>${mensagem}</span>`;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.animation = "toastFadeOut 0.25s ease-in forwards";
+        setTimeout(() => toast.remove(), 250);
+      }, 3500);
+    }
+
+    function pedirConfirmacao(mensagem, callbackConfirmar) {
+      const modal = document.getElementById("modalConfirmacao");
+      document.getElementById("confirmTexto").innerText = mensagem;
+      modal.style.display = "flex";
+
+      const btnSim = document.getElementById("btnConfirmSim");
+      const btnCancelar = document.getElementById("btnConfirmCancelar");
+
+      const fechar = () => { modal.style.display = "none"; };
+
+      btnCancelar.onclick = fechar;
+      btnSim.onclick = () => {
+        fechar();
+        callbackConfirmar();
+      };
+    }
 
     let deferredPrompt;
     const pwaBanner = document.getElementById('pwaInstallBanner');
@@ -1125,6 +1177,7 @@
       script.onerror = () => {
         restaurarEstadoLogin();
         mostrarStatusLogin("Erro de conexão ao acessar o servidor Google Apps Script.", "error");
+        mostrarToast("Erro de conexão com o servidor.", "error");
       };
       document.body.appendChild(script);
       script.onload = () => document.body.removeChild(script);
@@ -1251,7 +1304,7 @@
       const n = document.getElementById("newLevel").value;
 
       if (!u || !p) {
-        alert("Preencha o nome do usuário e a senha!");
+        mostrarToast("Preencha o nome do usuário e a senha!", "warning");
         return;
       }
 
@@ -1261,11 +1314,11 @@
 
     function retornoCadastroUsuario(res) {
       if (res && res.status === "success") {
-        alert("Usuário cadastrado com sucesso!");
+        mostrarToast("Usuário cadastrado com sucesso!", "success");
         fecharModalCadastrarUsuario();
         if (abaAtual === "USUARIOS") carregarDadosAba("USUARIOS");
       } else {
-        alert("Erro ao cadastrar usuário: " + (res && res.message ? res.message : "Erro desconhecido."));
+        mostrarToast("Erro ao cadastrar usuário: " + (res && res.message ? res.message : "Erro desconhecido."), "error");
       }
     }
 
@@ -1288,7 +1341,7 @@
       const n = document.getElementById("editUserLevel").value;
 
       if (!u) {
-        alert("Informe o nome do usuário!");
+        mostrarToast("Informe o nome do usuário!", "warning");
         return;
       }
 
@@ -1298,27 +1351,27 @@
 
     function retornoEdicaoUsuario(res) {
       if (res && res.status === "success") {
-        alert("Usuário atualizado com sucesso!");
+        mostrarToast("Usuário atualizado com sucesso!", "success");
         fecharModalEditarUsuario();
         if (abaAtual === "USUARIOS") carregarDadosAba("USUARIOS");
       } else {
-        alert("Erro ao atualizar usuário: " + (res && res.message ? res.message : "Erro desconhecido."));
+        mostrarToast("Erro ao atualizar usuário: " + (res && res.message ? res.message : "Erro desconhecido."), "error");
       }
     }
 
     function excluirUsuario(rIndex, user) {
-      if (confirm(`Tem certeza que deseja excluir o usuário '${user}'?`)) {
+      pedirConfirmacao(`Tem certeza que deseja excluir o usuário '${user}'?`, () => {
         const url = `${BASE_API}?action=EXCLUIR_MOLDE&sheet=USUARIOS&rowIndex=${rIndex}&callback=retornoExcluirUsuario`;
         executarJSONP(url);
-      }
+      });
     }
 
     function retornoExcluirUsuario(res) {
       if (res && res.status === "success") {
-        alert("Usuário removido com sucesso!");
+        mostrarToast("Usuário removido com sucesso!", "success");
         if (abaAtual === "USUARIOS") carregarDadosAba("USUARIOS");
       } else {
-        alert("Erro ao excluir usuário: " + (res && res.message ? res.message : "Erro desconhecido."));
+        mostrarToast("Erro ao excluir usuário: " + (res && res.message ? res.message : "Erro desconhecido."), "error");
       }
     }
 
@@ -1782,12 +1835,12 @@
       const acaoRealizada = document.getElementById("libAcaoRealizada").value.trim();
 
       if (!rIndex) {
-        alert("Erro: Linha do registro não foi informada!");
+        mostrarToast("Erro: Linha do registro não foi informada!", "error");
         return;
       }
 
       if (!acaoRealizada) {
-        alert("Por favor, preencha o campo de Ação / Manutenção Realizada!");
+        mostrarToast("Por favor, preencha o campo de Ação / Manutenção Realizada!", "warning");
         return;
       }
 
@@ -1822,7 +1875,7 @@
       const col3 = document.getElementById("addDescricao").value.trim();
 
       if (!col1 || !col2 || !col3) {
-        alert("Por favor, preencha todos os campos!");
+        mostrarToast("Por favor, preencha todos os campos!", "warning");
         return;
       }
 
@@ -1863,7 +1916,7 @@
       const col3 = document.getElementById("editDescricao").value.trim();
 
       if (!col1 || !col2 || !col3) {
-        alert("Por favor, preencha todos os campos!");
+        mostrarToast("Por favor, preencha todos os campos!", "warning");
         return;
       }
 
@@ -1872,10 +1925,10 @@
     }
 
     function excluirMoldeObj(aba, rowIndex, codigo) {
-      if (confirm(`Tem certeza que deseja excluir o registro '${codigo}' da aba ${aba}?`)) {
+      pedirConfirmacao(`Tem certeza que deseja excluir o registro '${codigo}' da aba ${aba}?`, () => {
         const url = `${BASE_API}?action=EXCLUIR_MOLDE&sheet=${encodeURIComponent(aba)}&rowIndex=${rowIndex}&callback=retornoAcao`;
         executarJSONP(url);
-      }
+      });
     }
 
     function abrirModalFerramentariaObj(aba, rowIndex, local, codigo, descricao) {
@@ -1932,12 +1985,12 @@
       if (document.getElementById("chkModificacao").checked) tiposSelecionados.push("Modificação");
 
       if (!data || !hora || !prazo || !solicitante || !obs) {
-        alert("Por favor, preencha todos os campos obrigatórios (Data, Hora, Prazo, Solicitante e Observação)!");
+        mostrarToast("Preencha todos os campos obrigatórios (Data, Hora, Prazo, Solicitante e Observação)!", "warning");
         return;
       }
 
       if (tiposSelecionados.length === 0) {
-        alert("Por favor, selecione pelo menos uma Classificação de Serviço (Preventiva, Corretiva, Melhoria ou Modificação)!");
+        mostrarToast("Selecione pelo menos uma Classificação de Serviço!", "warning");
         return;
       }
 
@@ -1964,7 +2017,7 @@
 
     function retornoAcao(res) {
       if (res && res.status === "success") {
-        alert(res.osNumber ? `Solicitação enviada com sucesso! OS Gerada: ${res.osNumber}` : "Operação realizada com sucesso!");
+        mostrarToast(res.osNumber ? `Solicitação enviada! OS Gerada: ${res.osNumber}` : "Operação realizada com sucesso!", "success");
         fecharModalAdicionar();
         fecharModalEditar();
         fecharModalFerramentaria();
@@ -1973,7 +2026,7 @@
         carregarTodasAbasCache();
         carregarDadosAba(abaAtual);
       } else {
-        alert("Erro na operação: " + (res && res.message ? res.message : "Erro desconhecido."));
+        mostrarToast("Erro na operação: " + (res && res.message ? res.message : "Erro desconhecido."), "error");
       }
     }
 </script>
