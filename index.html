@@ -1426,10 +1426,11 @@
       const tbody = document.getElementById("tblBody");
       const tblMain = document.getElementById("tblMain");
 
+      tblMain.classList.remove("tabela-historico", "tabela-ferramentaria");
       if (nomeAba === "HISTORICO_MANUTENCAO") {
         tblMain.classList.add("tabela-historico");
-      } else {
-        tblMain.classList.remove("tabela-historico");
+      } else if (nomeAba === "ferramentaria") {
+        tblMain.classList.add("tabela-ferramentaria");
       }
 
       if (cacheTodasAbas[nomeAba] && nomeAba !== "HISTORICO_MANUTENCAO" && nomeAba !== "USUARIOS") {
