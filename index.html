@@ -364,32 +364,23 @@
     .prazo-vencido { background-color: rgba(239, 68, 68, 0.12) !important; }
     .prazo-vencido td { color: #fca5a5 !important; }
 
-    /* LARGURAS PARA ABAS DE 5 COLUNAS */
-    table:not(.tabela-historico) th:nth-child(1), table:not(.tabela-historico) td:nth-child(1) { width: 14%; }
-    table:not(.tabela-historico) th:nth-child(2), table:not(.tabela-historico) td:nth-child(2) { width: 15%; }
-    table:not(.tabela-historico) th:nth-child(3), table:not(.tabela-historico) td:nth-child(3) { width: 32%; white-space: normal; word-wrap: break-word; }
-    table:not(.tabela-historico) th:nth-child(4), table:not(.tabela-historico) td:nth-child(4) { width: 23%; white-space: normal; word-wrap: break-word; }
-    table:not(.tabela-historico) th:nth-child(5), table:not(.tabela-historico) td:nth-child(5) { width: 16%; }
-
-    /* LARGURAS ESPECÍFICAS PARA A ABA FERRAMENTARIA (6 COLUNAS) */
-    table.tabela-ferramentaria th:nth-child(1), table.tabela-ferramentaria td:nth-child(1) { width: 10%; }
-    table.tabela-ferramentaria th:nth-child(2), table.tabela-ferramentaria td:nth-child(2) { width: 11%; }
-    table.tabela-ferramentaria th:nth-child(3), table.tabela-ferramentaria td:nth-child(3) { width: 23%; white-space: normal; word-wrap: break-word; }
-    table.tabela-ferramentaria th:nth-child(4), table.tabela-ferramentaria td:nth-child(4) { width: 26%; white-space: normal; word-wrap: break-word; }
-    table.tabela-ferramentaria th:nth-child(5), table.tabela-ferramentaria td:nth-child(5) { width: 13%; white-space: nowrap; }
-    table.tabela-ferramentaria th:nth-child(6), table.tabela-ferramentaria td:nth-child(6) { width: 17%; white-space: nowrap; }
+    table:not(.tabela-historico) th:nth-child(1), table:not(.tabela-historico) td:nth-child(1) { width: 10%; }
+    table:not(.tabela-historico) th:nth-child(2), table:not(.tabela-historico) td:nth-child(2) { width: 14%; }
+    table:not(.tabela-historico) th:nth-child(3), table:not(.tabela-historico) td:nth-child(3) { width: 18%; white-space: normal; word-wrap: break-word; }
+    table:not(.tabela-historico) th:nth-child(4), table:not(.tabela-historico) td:nth-child(4) { width: 30%; white-space: normal; word-wrap: break-word; }
 
     table.tabela-historico { table-layout: auto !important; min-width: 1100px; }
     table.tabela-historico th, table.tabela-historico td { white-space: normal !important; word-wrap: break-word; max-width: 280px; }
 
-    .col-acoes { text-align: right; white-space: nowrap; }
-    .btn-group-acoes { display: flex; justify-content: flex-end; align-items: center; gap: 6px; flex-wrap: nowrap; }
+    td.col-prazo { white-space: nowrap; width: 12%; }
+    .col-acoes { width: 14%; text-align: right; white-space: nowrap; }
+    .btn-group-acoes { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: nowrap; }
+
     .badge-aba { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
     .badge-plastico { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
     .badge-ferram { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
     .badge-qlx { background-color: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
     .badge-semlocal { background-color: rgba(100, 116, 139, 0.15); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.3); }
-    .badge-codigos { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
 
     .badge-prazo { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
     .prazo-normal { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
@@ -455,51 +446,6 @@
       width: 16px;
       height: 16px;
       cursor: pointer;
-    }
-
-    /* TOASTS (NOTIFICAÇÕES MODERNAS SEM BOTÃO OK) */
-    #toastContainer {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 360px;
-      width: calc(100% - 48px);
-      pointer-events: none;
-    }
-    .toast-item {
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-left: 4px solid var(--primary);
-      color: var(--text-main);
-      padding: 14px 16px;
-      border-radius: 10px;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 500;
-      pointer-events: auto;
-      animation: toastSlideIn 0.25s ease-out forwards;
-    }
-    .toast-item.success { border-left-color: var(--success); }
-    .toast-item.success i { color: var(--success); }
-    .toast-item.error { border-left-color: var(--danger); }
-    .toast-item.error i { color: var(--danger); }
-    .toast-item.warning { border-left-color: var(--warning); }
-    .toast-item.warning i { color: var(--warning); }
-
-    @keyframes toastSlideIn {
-      from { opacity: 0; transform: translateX(30px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes toastFadeOut {
-      from { opacity: 1; transform: translateX(0); }
-      to { opacity: 0; transform: translateX(30px); }
     }
 
     /* RESPONSIVIDADE MOBILE */
@@ -660,7 +606,6 @@
 		  <label for="selectAbas"><i class="fa-solid fa-folder-tree"></i> Selecionar Aba:</label>
 		  <select id="selectAbas" class="select-aba-dropdown" onchange="trocarAba(this.value)">
 		    <option value="ATUALIZADA" class="opt-admin">Plástico</option>
-		    <option value="CODIGOS">Códigos (Referência)</option>
 		    <option value="Moldes QLX" class="opt-admin">Moldes QLX</option>
 		    <option value="Sem local" class="opt-admin">Sem Local</option>
 		    <option value="ferramentaria">Ferramentaria</option>
@@ -673,7 +618,7 @@
 		<div class="actions-bar">
 		  <div class="search-box">
 			<i class="fa-solid fa-magnifying-glass"></i>
-			<input type="text" id="txtBusca" placeholder="Pesquisar moldes, códigos de cliente, códigos Qualifix ou locais..." onkeyup="filtrarTabelaGlobal()">
+			<input type="text" id="txtBusca" placeholder="Pesquisar moldes, códigos ou locais..." onkeyup="filtrarTabelaGlobal()">
 		  </div>
 		  <button class="btn-add" id="btnAddMolde" onclick="abrirModalAdicionar()"><i class="fa-solid fa-plus"></i> Novo Molde</button>
 		</div>
@@ -818,26 +763,25 @@
 	<!-- MODAL: ADICIONAR MOLDE -->
 	<div id="modalAdicionarMolde" class="modal">
 	  <div class="modal-content">
-		<h3><i class="fa-solid fa-plus-circle" style="color: var(--success);"></i> Adicionar Registro</h3>
+		<h3><i class="fa-solid fa-plus-circle" style="color: var(--success);"></i> Adicionar Molde</h3>
 
 		<div class="form-group">
 		  <label for="addAbaDestino">Destino (Aba):</label>
 		  <select id="addAbaDestino" class="form-control">
 			<option value="ATUALIZADA">Plástico</option>
-			<option value="CODIGOS">Códigos (Referência)</option>
 			<option value="Moldes QLX">Moldes QLX</option>
 			<option value="Sem local">Sem Local</option>
 		  </select>
 		</div>
 
 		<div class="form-group">
-		  <label for="addLocal">Local / Molde N° (ou Cód. Cliente):</label>
-		  <input type="text" id="addLocal" class="form-control" placeholder="Ex: A1, MOD-058 ou Cód. Cliente...">
+		  <label for="addLocal">Local / Molde N°:</label>
+		  <input type="text" id="addLocal" class="form-control" placeholder="Ex: A1, MOD-058...">
 		</div>
 
 		<div class="form-group">
-		  <label for="addCodigo">Código (ou Cód. Qualifix):</label>
-		  <input type="text" id="addCodigo" class="form-control" placeholder="Ex: 00.500.003.60">
+		  <label for="addCodigo">Código:</label>
+		  <input type="text" id="addCodigo" class="form-control" placeholder="Código do molde">
 		</div>
 
 		<div class="form-group">
@@ -847,7 +791,7 @@
 
 		<div class="modal-buttons">
 		  <button onclick="fecharModalAdicionar()" class="btn-cancelar">Cancelar</button>
-		  <button onclick="salvarNovoMolde()" class="btn-salvar">Salvar Registro</button>
+		  <button onclick="salvarNovoMolde()" class="btn-salvar">Salvar Molde</button>
 		</div>
 	  </div>
 	</div>
@@ -855,7 +799,7 @@
 	<!-- MODAL: EDITAR MOLDE -->
 	<div id="modalEditarMolde" class="modal">
 	  <div class="modal-content">
-		<h3><i class="fa-solid fa-pen-to-square" style="color: var(--warning);"></i> Editar Registro</h3>
+		<h3><i class="fa-solid fa-pen-to-square" style="color: var(--warning);"></i> Editar Molde</h3>
 		<input type="hidden" id="editRowIndex">
 		<input type="hidden" id="editAbaOrigem">
 
@@ -863,7 +807,6 @@
 		  <label for="editAbaDestino">Aba / Destino:</label>
 		  <select id="editAbaDestino" class="form-control">
 			<option value="ATUALIZADA">Plástico</option>
-			<option value="CODIGOS">Códigos (Referência)</option>
 			<option value="Moldes QLX">Moldes QLX</option>
 			<option value="Sem local">Sem Local</option>
 			<option value="ferramentaria">Ferramentaria</option>
@@ -871,12 +814,12 @@
 		</div>
 
 		<div class="form-group">
-		  <label for="editLocal">Local / Molde N° (ou Cód. Cliente):</label>
+		  <label for="editLocal">Local / Molde N°:</label>
 		  <input type="text" id="editLocal" class="form-control">
 		</div>
 
 		<div class="form-group">
-		  <label for="editCodigo">Código (ou Cód. Qualifix):</label>
+		  <label for="editCodigo">Código:</label>
 		  <input type="text" id="editCodigo" class="form-control">
 		</div>
 
@@ -989,21 +932,6 @@
 	  </div>
 	</div>
 
-	<!-- CONTAINER DE NOTIFICAÇÕES (TOAST) -->
-	<div id="toastContainer"></div>
-
-	<!-- MODAL PERSONALIZADO DE CONFIRMAÇÃO (SUBSTITUI O CONFIRM DO NAVEGADOR) -->
-	<div id="modalConfirmacao" class="modal" style="z-index: 99998;">
-	  <div class="modal-content" style="max-width: 400px;">
-		<h3><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i> Confirmar Ação</h3>
-		<p id="confirmTexto" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;"></p>
-		<div class="modal-buttons">
-		  <button id="btnConfirmCancelar" class="btn-cancelar">Cancelar</button>
-		  <button id="btnConfirmSim" class="btn-salvar" style="background: linear-gradient(135deg, var(--danger), #dc2626);">Confirmar</button>
-		</div>
-	  </div>
-	</div>
-
 <script>
     const BASE_API = "https://script.google.com/macros/s/AKfycbwUeuAbdmfy9Ej-i4mzHpWAUvRXMgAI35vveRyB9U2EuN3r1w5AolAHX0wMS74kVbCj/exec";
     
@@ -1011,45 +939,8 @@
     let abaAtual = "ATUALIZADA";
     let dadosAbaAtual = [];
     
-    const TODAS_AS_ABAS = ["ATUALIZADA", "CODIGOS", "Moldes QLX", "Sem local", "ferramentaria"];
-    const ABAS_MOLDES_CONTAGEM = ["ATUALIZADA", "Moldes QLX", "Sem local", "ferramentaria"];
+    const TODAS_AS_ABAS = ["ATUALIZADA", "Moldes QLX", "Sem local", "ferramentaria"];
     let cacheTodasAbas = {};
-
-    function mostrarToast(mensagem, tipo = "success") {
-      const container = document.getElementById("toastContainer");
-      if (!container) return;
-
-      const icone = tipo === "success" ? "fa-circle-check" :
-                    tipo === "error"   ? "fa-circle-xmark" : "fa-circle-exclamation";
-
-      const toast = document.createElement("div");
-      toast.className = `toast-item ${tipo}`;
-      toast.innerHTML = `<i class="fa-solid ${icone}" style="font-size: 18px;"></i><span>${mensagem}</span>`;
-
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.animation = "toastFadeOut 0.25s ease-in forwards";
-        setTimeout(() => toast.remove(), 250);
-      }, 3500);
-    }
-
-    function pedirConfirmacao(mensagem, callbackConfirmar) {
-      const modal = document.getElementById("modalConfirmacao");
-      document.getElementById("confirmTexto").innerText = mensagem;
-      modal.style.display = "flex";
-
-      const btnSim = document.getElementById("btnConfirmSim");
-      const btnCancelar = document.getElementById("btnConfirmCancelar");
-
-      const fechar = () => { modal.style.display = "none"; };
-
-      btnCancelar.onclick = fechar;
-      btnSim.onclick = () => {
-        fechar();
-        callbackConfirmar();
-      };
-    }
 
     let deferredPrompt;
     const pwaBanner = document.getElementById('pwaInstallBanner');
@@ -1173,7 +1064,7 @@
       if (elFerram) elFerram.innerText = (cacheTodasAbas["ferramentaria"] || []).length;
 
       let total = 0;
-      ABAS_MOLDES_CONTAGEM.forEach(aba => {
+      TODAS_AS_ABAS.forEach(aba => {
         total += (cacheTodasAbas[aba] || []).length;
       });
       if (elGeral) elGeral.innerText = total;
@@ -1185,7 +1076,6 @@
       script.onerror = () => {
         restaurarEstadoLogin();
         mostrarStatusLogin("Erro de conexão ao acessar o servidor Google Apps Script.", "error");
-        mostrarToast("Erro de conexão com o servidor.", "error");
       };
       document.body.appendChild(script);
       script.onload = () => document.body.removeChild(script);
@@ -1312,7 +1202,7 @@
       const n = document.getElementById("newLevel").value;
 
       if (!u || !p) {
-        mostrarToast("Preencha o nome do usuário e a senha!", "warning");
+        alert("Preencha o nome do usuário e a senha!");
         return;
       }
 
@@ -1322,11 +1212,11 @@
 
     function retornoCadastroUsuario(res) {
       if (res && res.status === "success") {
-        mostrarToast("Usuário cadastrado com sucesso!", "success");
+        alert("Usuário cadastrado com sucesso!");
         fecharModalCadastrarUsuario();
         if (abaAtual === "USUARIOS") carregarDadosAba("USUARIOS");
       } else {
-        mostrarToast("Erro ao cadastrar usuário: " + (res && res.message ? res.message : "Erro desconhecido."), "error");
+        alert("Erro ao cadastrar usuário: " + (res && res.message ? res.message : "Erro desconhecido."));
       }
     }
 
@@ -1349,7 +1239,7 @@
       const n = document.getElementById("editUserLevel").value;
 
       if (!u) {
-        mostrarToast("Informe o nome do usuário!", "warning");
+        alert("Informe o nome do usuário!");
         return;
       }
 
@@ -1359,27 +1249,27 @@
 
     function retornoEdicaoUsuario(res) {
       if (res && res.status === "success") {
-        mostrarToast("Usuário atualizado com sucesso!", "success");
+        alert("Usuário atualizado com sucesso!");
         fecharModalEditarUsuario();
         if (abaAtual === "USUARIOS") carregarDadosAba("USUARIOS");
       } else {
-        mostrarToast("Erro ao atualizar usuário: " + (res && res.message ? res.message : "Erro desconhecido."), "error");
+        alert("Erro ao atualizar usuário: " + (res && res.message ? res.message : "Erro desconhecido."));
       }
     }
 
     function excluirUsuario(rIndex, user) {
-      pedirConfirmacao(`Tem certeza que deseja excluir o usuário '${user}'?`, () => {
+      if (confirm(`Tem certeza que deseja excluir o usuário '${user}'?`)) {
         const url = `${BASE_API}?action=EXCLUIR_MOLDE&sheet=USUARIOS&rowIndex=${rIndex}&callback=retornoExcluirUsuario`;
         executarJSONP(url);
-      });
+      }
     }
 
     function retornoExcluirUsuario(res) {
       if (res && res.status === "success") {
-        mostrarToast("Usuário removido com sucesso!", "success");
+        alert("Usuário removido com sucesso!");
         if (abaAtual === "USUARIOS") carregarDadosAba("USUARIOS");
       } else {
-        mostrarToast("Erro ao excluir usuário: " + (res && res.message ? res.message : "Erro desconhecido."), "error");
+        alert("Erro ao excluir usuário: " + (res && res.message ? res.message : "Erro desconhecido."));
       }
     }
 
@@ -1404,7 +1294,7 @@
       document.getElementById("txtBusca").value = "";
       
       const selectDestino = document.getElementById("addAbaDestino");
-      if (["ATUALIZADA", "CODIGOS", "Moldes QLX", "Sem local"].includes(nomeAba)) {
+      if (["ATUALIZADA", "Moldes QLX", "Sem local"].includes(nomeAba)) {
         selectDestino.value = nomeAba;
       }
 
@@ -1426,11 +1316,10 @@
       const tbody = document.getElementById("tblBody");
       const tblMain = document.getElementById("tblMain");
 
-      tblMain.classList.remove("tabela-historico", "tabela-ferramentaria");
       if (nomeAba === "HISTORICO_MANUTENCAO") {
         tblMain.classList.add("tabela-historico");
-      } else if (nomeAba === "ferramentaria") {
-        tblMain.classList.add("tabela-ferramentaria");
+      } else {
+        tblMain.classList.remove("tabela-historico");
       }
 
       if (cacheTodasAbas[nomeAba] && nomeAba !== "HISTORICO_MANUTENCAO" && nomeAba !== "USUARIOS") {
@@ -1561,7 +1450,6 @@
 
     function formatarNomeAba(nomeAba) {
       if (nomeAba === "ATUALIZADA") return `<span class="badge-aba badge-plastico"><i class="fa-solid fa-industry"></i> Plástico</span>`;
-      if (nomeAba === "CODIGOS") return `<span class="badge-aba badge-codigos"><i class="fa-solid fa-barcode"></i> Códigos</span>`;
       if (nomeAba === "ferramentaria") return `<span class="badge-aba badge-ferram"><i class="fa-solid fa-wrench"></i> Ferramentaria</span>`;
       if (nomeAba === "Moldes QLX") return `<span class="badge-aba badge-qlx"><i class="fa-solid fa-box-archive"></i> Moldes QLX</span>`;
       if (nomeAba === "Sem local") return `<span class="badge-aba badge-semlocal"><i class="fa-solid fa-location-dot"></i> Sem Local</span>`;
@@ -1659,13 +1547,12 @@
         return;
       }
 
-      const exibirFerram = (abaAtual === "ferramentaria" && !ehPesquisa);
-      const ehAbaCodigos = (abaAtual === "CODIGOS" && !ehPesquisa);
+      const exibirFerram = (abaAtual === "ferramentaria");
 
       thead.innerHTML = `
         <tr>
-          <th>${ehAbaCodigos ? 'Código Cliente' : (ehPesquisa ? 'Local / Cód. Cliente' : 'Local / Molde N°')}</th>
-          <th>${ehAbaCodigos ? 'Código Qualifix' : (ehPesquisa ? 'Código / Qualifix' : 'Código')}</th>
+          <th>Local / Molde N°</th>
+          <th>Código</th>
           <th>Descrição</th>
           ${exibirFerram ? '<th>Detalhes da O.S. (Serviço / Solicitante / Problema)</th>' : '<th>Aba / Origem</th>'}
           ${exibirFerram ? '<th class="col-prazo">Prazo</th>' : ''}
@@ -1708,11 +1595,10 @@
         const classeVencido = estaVencido(valPrazo, valStatus) ? 'class="prazo-vencido"' : '';
         const origemAba = item._origemAba || abaAtual;
         const abaBadgeHTML = formatarNomeAba(origemAba);
-        const isItemCodigos = (origemAba === "CODIGOS");
 
         let btnAcaoPrincipalHTML = "";
         
-        if (!isNivel1 && !isItemCodigos) {
+        if (!isNivel1) {
           if (origemAba === "ferramentaria") {
             btnAcaoPrincipalHTML = `<button class="btn-tbl btn-liberar" onclick="abrirModalLiberarObj(${item._rowIndex}, '${col2.replace(/'/g, "\\'")}')"><i class="fa-solid fa-check"></i> Liberar</button>`;
           } else if (!isFerram) {
@@ -1761,13 +1647,10 @@
           `;
         }
 
-        const labelCol1 = isItemCodigos ? "Código Cliente" : "Local / Molde N°";
-        const labelCol2 = isItemCodigos ? "Código Qualifix" : "Código";
-
         htmlBuffer += `
           <tr ${classeVencido}>
-            <td data-label="${labelCol1}"><strong>${col1}</strong></td>
-            <td data-label="${labelCol2}">${col2}</td>
+            <td data-label="Local / Molde N°"><strong>${col1}</strong></td>
+            <td data-label="Código">${col2}</td>
             <td data-label="Descrição">${col3}</td>
             ${colunaMeioHTML}
             ${tdPrazoHTML}
@@ -1844,12 +1727,12 @@
       const acaoRealizada = document.getElementById("libAcaoRealizada").value.trim();
 
       if (!rIndex) {
-        mostrarToast("Erro: Linha do registro não foi informada!", "error");
+        alert("Erro: Linha do registro não foi informada!");
         return;
       }
 
       if (!acaoRealizada) {
-        mostrarToast("Por favor, preencha o campo de Ação / Manutenção Realizada!", "warning");
+        alert("Por favor, preencha o campo de Ação / Manutenção Realizada!");
         return;
       }
 
@@ -1884,7 +1767,7 @@
       const col3 = document.getElementById("addDescricao").value.trim();
 
       if (!col1 || !col2 || !col3) {
-        mostrarToast("Por favor, preencha todos os campos!", "warning");
+        alert("Por favor, preencha todos os campos!");
         return;
       }
 
@@ -1925,7 +1808,7 @@
       const col3 = document.getElementById("editDescricao").value.trim();
 
       if (!col1 || !col2 || !col3) {
-        mostrarToast("Por favor, preencha todos os campos!", "warning");
+        alert("Por favor, preencha todos os campos!");
         return;
       }
 
@@ -1934,10 +1817,10 @@
     }
 
     function excluirMoldeObj(aba, rowIndex, codigo) {
-      pedirConfirmacao(`Tem certeza que deseja excluir o registro '${codigo}' da aba ${aba}?`, () => {
+      if (confirm(`Tem certeza que deseja excluir o molde '${codigo}' da aba ${aba}?`)) {
         const url = `${BASE_API}?action=EXCLUIR_MOLDE&sheet=${encodeURIComponent(aba)}&rowIndex=${rowIndex}&callback=retornoAcao`;
         executarJSONP(url);
-      });
+      }
     }
 
     function abrirModalFerramentariaObj(aba, rowIndex, local, codigo, descricao) {
@@ -1994,12 +1877,12 @@
       if (document.getElementById("chkModificacao").checked) tiposSelecionados.push("Modificação");
 
       if (!data || !hora || !prazo || !solicitante || !obs) {
-        mostrarToast("Preencha todos os campos obrigatórios (Data, Hora, Prazo, Solicitante e Observação)!", "warning");
+        alert("Por favor, preencha todos os campos obrigatórios (Data, Hora, Prazo, Solicitante e Observação)!");
         return;
       }
 
       if (tiposSelecionados.length === 0) {
-        mostrarToast("Selecione pelo menos uma Classificação de Serviço!", "warning");
+        alert("Por favor, selecione pelo menos uma Classificação de Serviço (Preventiva, Corretiva, Melhoria ou Modificação)!");
         return;
       }
 
@@ -2026,7 +1909,7 @@
 
     function retornoAcao(res) {
       if (res && res.status === "success") {
-        mostrarToast(res.osNumber ? `Solicitação enviada! OS Gerada: ${res.osNumber}` : "Operação realizada com sucesso!", "success");
+        alert(res.osNumber ? `Solicitação enviada com sucesso! OS Gerada: ${res.osNumber}` : "Operação realizada com sucesso!");
         fecharModalAdicionar();
         fecharModalEditar();
         fecharModalFerramentaria();
@@ -2035,7 +1918,7 @@
         carregarTodasAbasCache();
         carregarDadosAba(abaAtual);
       } else {
-        mostrarToast("Erro na operação: " + (res && res.message ? res.message : "Erro desconhecido."), "error");
+        alert("Erro na operação: " + (res && res.message ? res.message : "Erro desconhecido."));
       }
     }
 </script>
