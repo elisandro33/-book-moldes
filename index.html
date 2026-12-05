@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="Gestão de Moldes">
   <link rel="apple-touch-icon" href="./logo.png">
 
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=QpEpRo5yBanY6J-_I0j5GyZejpZgtQKr15Iw0BAG3VNdzW54X3Y0Ix_RvnkPjARwZxhwYPhjXLbQbA2sSeEb4dElf4U535n8JBG6zw3thybWkNkpMky6l39yZTgHfcNi4-PUVPB8eE8g7OTavIawPcyAGOVnubaVmxwAQ5FiswjXMJpCmbxijMh--YYxxf67ZjjxI7RSlrV9yB7HZvwdnEpqauRlym3VTyXh58mIDTa_35suyQ30lyCGOWYdLucLOQukq9GEeCBfTpjp4ajiziUlc6hJEyvtZOEnOR_i9OlGPkSAiH1h9IXd0fzz9Bk2d7NpQSVcc1r7vC2W4_5H3Q" charset="UTF-8"></script><script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=wR3V4WyBuG8y9Qld2ucgAh27QDNkrJ52E9ruonA-982yV60abKdbAHzfMp2pkP_5praeEXwrDKQShuWPA2oTsEVY2yvJD_CU1Cl98vdgPbkBV_3vZ5hxuC-bP4gTlYeG_Obn2yyG-Wtcj5OJaPYnxwLyKW4gt1uqnakhVvJ2bqfW-LoPBYUaMGuv5XYqf14YW4LHvyYy0D1My7AzTFXh_2SiuXSugRJ_vS8fDpMFO8UmrTSlmPD4_LkfL45tV6EbSLtpMtDTzT34QqMEV5G8Fww3G5ZoxrMoowL_1B-3jr9vpDkVqmnYnpmuihqPiZMwFg1z538v6YozMnDXTs-x4g" charset="UTF-8"></script><script>
     let novoWorker = null;
 
     if ('serviceWorker' in navigator) {
@@ -1062,6 +1062,8 @@
       }
     });
 
+    const ABAS_TOTAL_MOLDES = ["ATUALIZADA", "Sem local", "Moldes QLX", "ferramentaria"];
+
     function atualizarKPIs() {
       const elAba = document.getElementById("kpiTotalAba");
       const elFerram = document.getElementById("kpiFerramentaria");
@@ -1071,7 +1073,7 @@
       if (elFerram) elFerram.innerText = (cacheTodasAbas["ferramentaria"] || []).length;
 
       let total = 0;
-      TODAS_AS_ABAS.forEach(aba => {
+      ABAS_TOTAL_MOLDES.forEach(aba => {
         total += (cacheTodasAbas[aba] || []).length;
       });
       if (elGeral) elGeral.innerText = total;
